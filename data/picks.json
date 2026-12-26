@@ -1,5 +1,5 @@
 {
- "skip": ["v104"],
+ "skip": [],
  "themes": [
   {"id": "exists", "sec": "s5", "name": "The Soul Exists", "lead": "The first fundamental. Five satsangs that turn “I believe in the soul” into “I can see why”.", "picks": [
    {"id": "v49", "h": "What you see in the mirror is not you.", "w": "Every doubt about the soul grows from one mistake: taking the body to be yourself. This satsang finds that root, so start here."},
@@ -28,11 +28,12 @@
    {"id": "v89", "h": "Stopping bears fruit as well.", "w": "If doing good and bad has a result, so does ceasing from both. The Guru's answer is simple, and full of hope."},
    {"id": "v90", "h": "Beginningless does not mean endless.", "w": "We have been moving between good and bad feelings for infinite time. This satsang shows where that cycle can be cut."},
    {"id": "v91", "h": "Visitor or patient: which one are you?", "w": "Many come to the hospital, but only the patient comes to be cured. A satsang on the state of liberation, and on how seriously we want it."}]},
-  {"id": "path", "sec": "s10", "name": "The Path of Liberation", "lead": "The sixth fundamental begins. Four satsangs that give the path in its simplest form.", "picks": [
+  {"id": "path", "sec": "s10", "name": "The Path of Liberation", "lead": "The sixth fundamental begins. Five satsangs that give the path in its simplest form.", "picks": [
    {"id": "v98", "h": "Darkness does not leave by being fought.", "w": "Bring the light, and it is gone. The Guru's description of the path opens here, with the light of self-knowledge."},
    {"id": "v100", "h": "Three knots. Which is tightest in you?", "w": "Attachment, aversion and ignorance. Whatever loosens them is the path, whatever name it carries. If you watch only one on the path, let it be this."},
    {"id": "v101", "h": "Now, what should grow?", "w": "The last verse said what must reduce. This one says what must increase: awareness of the Self that is, that knows, and that is free of illusion."},
-   {"id": "v103", "h": "A remedy that does not fail.", "w": "Wrong belief is cured by true understanding, and wrong conduct by dispassion. A short satsang with a great reassurance: old karma is not stronger than the right medicine."}]},
+   {"id": "v103", "h": "A remedy that does not fail.", "w": "Wrong belief is cured by true understanding, and wrong conduct by dispassion. A short satsang with a great reassurance: old karma is not stronger than the right medicine."},
+   {"id": "v104", "h": "Who is living in your heart, rent-free?", "w": "Anger binds and forgiveness frees, and your own experience is the proof. Watch this when there is someone you have not yet forgiven."}]},
   {"id": "steps", "sec": "s10", "name": "From Seeker to Self-Realised", "lead": "Verses 108 to 113 hold the whole journey, step by step. These are its five main steps.", "picks": [
    {"id": "v108", "h": "Four signs that you are ready.", "w": "Calmer passions, one longing, weariness of the cycle, and compassion within. The journey begins with this honest check."},
    {"id": "v109", "h": "The search turns inward.", "w": "A ready heart meets a true Guru, and faith becomes an inner quest. The foundation that everything after it stands on."},
