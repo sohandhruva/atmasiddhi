@@ -2,7 +2,7 @@
 
 A study companion built from one student's journey through the Shri Atmasiddhi Shastra online course of Shrimad Rajchandra Mission Dharampur. It covers all 142 verses with Gujarati text, transliteration, meanings and word meanings. It links to all 159 satsangs by Pujya Gurudevshri Rakeshji, and holds complete satsang notes, section quizzes with answers, reflections, and the course timeline.
 
-**Live site:** https://sohandhruva010-prog.github.io/atmasiddhi/
+**Live site:** https://sohandhruva.github.io/atmasiddhi/
 
 These are one student's personal notes, offered in gratitude. They are not an official text.
 
