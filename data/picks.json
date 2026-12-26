@@ -1,0 +1,116 @@
+{
+ "skip": ["v104"],
+ "themes": [
+  {"id": "exists", "sec": "s5", "name": "The Soul Exists", "lead": "The first fundamental. Five satsangs that turn “I believe in the soul” into “I can see why”.", "picks": [
+   {"id": "v49", "h": "What you see in the mirror is not you.", "w": "Every doubt about the soul grows from one mistake: taking the body to be yourself. This satsang finds that root, so start here."},
+   {"id": "v51", "h": "Praise the seer, not the seen.", "w": "The eyes see everything except themselves. This one turns your attention around, from what is known to the One who is knowing it."},
+   {"id": "v54", "h": "One thing in you has never changed.", "w": "Waking, dreaming, deep sleep: the states come and go, and something knows them all. Watch this when life feels like it is moving too fast."},
+   {"id": "v55", "h": "You believe in the pot. What about its knower?", "w": "We accept every object we know and overlook the one who knows. A clear, logical satsang for the part of you that wants proof."},
+   {"id": "v58", "h": "The one who doubts the soul is the soul.", "w": "The summit of the first fundamental, and a short one. Even your doubt becomes the evidence."}]},
+  {"id": "eternal", "sec": "s6", "name": "The Soul is Eternal", "lead": "The second fundamental. Five satsangs to loosen the fear of ending.", "picks": [
+   {"id": "v62", "h": "Who was there to see the soul begin?", "w": "If the soul were born and destroyed, someone would have to witness it. One question opens the whole of the second fundamental."},
+   {"id": "v66", "h": "What was never made cannot be broken.", "w": "Things that are put together come apart. The soul was never put together. A short satsang with a very large comfort in it."},
+   {"id": "v67", "h": "Some of your habits are older than you are.", "w": "Why is a snake angry from birth? Tendencies we never learnt in this life point to lives before it. Watch this to look at your own patterns differently."},
+   {"id": "v68", "h": "The child, the adult, the elder: the same you.", "w": "The waves change and the ocean stays. This satsang shows how change and permanence are both true of you, at the same time."},
+   {"id": "v70", "h": "Death is a change of form, not an end.", "w": "Nothing that exists is ever wholly destroyed, so what could the soul turn into? The peak of the second fundamental."}]},
+  {"id": "doer", "sec": "s7", "name": "The Soul is the Doer", "lead": "The third fundamental. Four satsangs that hand your life back to you.", "picks": [
+   {"id": "v74", "h": "If not you, then who?", "w": "Matter cannot inspire anything. This satsang asks you to look honestly at where your actions begin."},
+   {"id": "v75", "h": "The situation does not bind you. Your reaction does.", "w": "One small “if” answers two big doubts. Watch this on a day when something, or someone, has got under your skin."},
+   {"id": "v77", "h": "Is God really running your life?", "w": "If God made us act, His perfection would be lost. This one replaces a God who controls you with a God you can become."},
+   {"id": "v78", "h": "You are always doing one of two things.", "w": "Abiding in yourself, or forgetting yourself. The conclusion of the third fundamental, and a long one, so give it a quiet hour."}]},
+  {"id": "enjoyer", "sec": "s8", "name": "The Soul is the Enjoyer", "lead": "The fourth fundamental. Four satsangs for meeting whatever comes without resentment.", "picks": [
+   {"id": "v82", "h": "How a passing feeling becomes your future.", "w": "The inner feeling comes first, and the karma follows. This satsang explains the mechanism that the whole fourth fundamental rests on."},
+   {"id": "v84", "h": "Why them, and not me?", "w": "One is born a prince and another a pauper. Nothing happens without a cause. A short satsang for any day that feels unfair."},
+   {"id": "v85", "h": "Let the old karma ripen, and leave.", "w": "No one is sitting in judgement. Karma gives its fruit and goes, unless we react and plant it again. Very useful in a difficult week."},
+   {"id": "v86", "h": "Your thoughts count too, not only your actions.", "w": "This closes the fourth fundamental with a deep subject said briefly, and a reminder to watch your intentions and words."}]},
+  {"id": "liberation", "sec": "s9", "name": "Liberation Exists", "lead": "The fifth fundamental. Four satsangs for when you wonder if real change is possible.", "picks": [
+   {"id": "v87", "h": "Do you secretly think you will never change?", "w": "The disciple says it aloud: after infinite time, the impurity is still here. Hear the doubt fully first, because it is ours too."},
+   {"id": "v89", "h": "Stopping bears fruit as well.", "w": "If doing good and bad has a result, so does ceasing from both. The Guru's answer is simple, and full of hope."},
+   {"id": "v90", "h": "Beginningless does not mean endless.", "w": "We have been moving between good and bad feelings for infinite time. This satsang shows where that cycle can be cut."},
+   {"id": "v91", "h": "Visitor or patient: which one are you?", "w": "Many come to the hospital, but only the patient comes to be cured. A satsang on the state of liberation, and on how seriously we want it."}]},
+  {"id": "path", "sec": "s10", "name": "The Path of Liberation", "lead": "The sixth fundamental begins. Four satsangs that give the path in its simplest form.", "picks": [
+   {"id": "v98", "h": "Darkness does not leave by being fought.", "w": "Bring the light, and it is gone. The Guru's description of the path opens here, with the light of self-knowledge."},
+   {"id": "v100", "h": "Three knots. Which is tightest in you?", "w": "Attachment, aversion and ignorance. Whatever loosens them is the path, whatever name it carries. If you watch only one on the path, let it be this."},
+   {"id": "v101", "h": "Now, what should grow?", "w": "The last verse said what must reduce. This one says what must increase: awareness of the Self that is, that knows, and that is free of illusion."},
+   {"id": "v103", "h": "A remedy that does not fail.", "w": "Wrong belief is cured by true understanding, and wrong conduct by dispassion. A short satsang with a great reassurance: old karma is not stronger than the right medicine."}]},
+  {"id": "steps", "sec": "s10", "name": "From Seeker to Self-Realised", "lead": "Verses 108 to 113 hold the whole journey, step by step. These are its five main steps.", "picks": [
+   {"id": "v108", "h": "Four signs that you are ready.", "w": "Calmer passions, one longing, weariness of the cycle, and compassion within. The journey begins with this honest check."},
+   {"id": "v109", "h": "The search turns inward.", "w": "A ready heart meets a true Guru, and faith becomes an inner quest. The foundation that everything after it stands on."},
+   {"id": "v110", "h": "From opinion to experience.", "w": "What happens when you put down “my view” and simply follow His. This satsang is about moving from the fruits of religion to the love of it."},
+   {"id": "v111", "h": "Where does your attention flow by itself?", "w": "A portrait of the enlightened state: experience, awareness and conviction, all flowing towards the Self. Long, and worth an unhurried sitting."},
+   {"id": "v113", "h": "Free, while still in the body.", "w": "Unbroken abidance in the Self is omniscience. Watch this to see where the path is really going."}]},
+  {"id": "youare", "sec": "s10", "name": "What You Already Are", "lead": "The Guru's last words to the disciple. Five satsangs to lift the heart.", "picks": [
+   {"id": "v114", "h": "A long dream ends in one moment.", "w": "However many years you dream, waking takes an instant. Watch this if the path feels too long for you."},
+   {"id": "v115", "h": "The essence of all religion, in one verse.", "w": "Let go of “I am this body”, and the doer and the sufferer go with it. One of the pinnacle verses."},
+   {"id": "v116", "h": "You are liberation itself.", "w": "Not one day, and not if you earn it. He speaks of your nature, not your present state. For days when you feel small."},
+   {"id": "v117", "h": "Pure. Awake. Self-luminous. Bliss.", "w": "The Guru describes you, then says: what more should I tell you? Reflect, and attain. Keep a few quiet minutes free afterwards."},
+   {"id": "v118", "h": "And then, the Guru falls silent.", "w": "His final verse in the dialogue, and a short satsang. The master key has been given. What remains is to use it."}]},
+  {"id": "gratitude", "sec": "s11", "name": "The Disciple's Joy", "lead": "The disciple has awakened, and now he sings. Five satsangs of gratitude and devotion.", "picks": [
+   {"id": "v119", "h": "“I found myself, within myself.”", "w": "After all the questions, something has happened. These are the first words of a disciple who no longer only understands."},
+   {"id": "v120", "h": "Ageless. Deathless. Apart from the body.", "w": "What he had once understood is now his experience. This satsang describes what he sees when he looks within."},
+   {"id": "v124", "h": "Aho! Aho! Shri Sadguru.", "w": "Pure gratitude to an ocean of compassion. Watch this one with your own Guru in your heart."},
+   {"id": "v125", "h": "What could you possibly give Him?", "w": "Everything in the world is less than the soul, and the soul is what He gave. The answer the disciple finds is a way to live."},
+   {"id": "v127", "h": "As a sword from its sheath.", "w": "The disciple looks back at all six truths and at what they did for him. A tender close to the dialogue."}]},
+  {"id": "sadguru", "sec": "s1", "name": "Why a Sadguru", "lead": "Five satsangs on the One who makes the journey possible.", "picks": [
+   {"id": "v9", "h": "Which opinion can you not put down?", "w": "The path opens when “my side” is set aside. This satsang explains why even a brilliant mind needs a guide."},
+   {"id": "v10", "h": "How do you recognise a true Guru?", "w": "Five qualities, explained one by one. Only a lit lamp can light another."},
+   {"id": "v11", "h": "The One who is here for you now.", "w": "Why the living Sadguru's benevolence is the greatest for your progress today. Short, and full of gratitude."},
+   {"id": "v34", "h": "Do you know why you trust whom you trust?", "w": "The first mark of a true seeker is a clear understanding of who a Sadguru is. Good for turning habit into conviction."},
+   {"id": "v35", "h": "Mind, speech and body, all in one direction.", "w": "What a true seeker feels on finding a living Sadguru, and what it means to live by His command."}]},
+  {"id": "selfwill", "sec": "s1", "name": "Letting Go of “My Way”", "lead": "Self-will is the quietest obstacle on the path. Five satsangs to soften it.", "picks": [
+   {"id": "v15", "h": "Your biggest hindrance looks like freedom.", "w": "Self-will loves to disguise itself, even as discipline. This satsang teaches you to recognise it."},
+   {"id": "v16", "h": "Today, His way over my way.", "w": "Why we cannot remove self-will by ourselves, and what being near a living Guru does to it."},
+   {"id": "v18", "h": "Ego cannot defeat ego.", "w": "Fight pride alone, and you grow proud of the fight. A short satsang on the easy way: taking refuge."},
+   {"id": "v19", "h": "Do you stay humble after you succeed?", "w": "Even an omniscient disciple bows to the Guru who guided him. The highest picture of humility in the Shastra."},
+   {"id": "v20", "h": "Only seventeen minutes, on humility.", "w": "One of the shortest satsangs in the course, on why the path of reverence was taught at all. Perfect for a full day."}]},
+  {"id": "seeker", "sec": "s3", "name": "Becoming a True Seeker", "lead": "Four satsangs on becoming ready, so that the teaching can finally work in you.", "picks": [
+   {"id": "v38", "h": "Is your heart a home for the Self?", "w": "Four virtues are the true identity of a seeker, not clothes or beads. Watch it, and quietly see which is strongest in you."},
+   {"id": "v39", "h": "When you feel stuck, look here.", "w": "Without worthiness, even the best company cannot help us. A satsang on becoming blotting paper instead of stone."},
+   {"id": "v40", "h": "Same satsang, different you.", "w": "When the soil is ready, words you have heard many times begin to work inside. This will encourage you to keep listening."},
+   {"id": "v41", "h": "One right thought can wake the soul.", "w": "Right thinking leads to self-knowledge, and self-knowledge to freedom. The whole path fits in this one verse."}]},
+  {"id": "balance", "sec": "s1", "name": "Head, Hands and Heart", "lead": "Doing without understanding, or understanding without doing? Five satsangs on finding the balance.", "picks": [
+   {"id": "v3", "h": "Two ways to be busy and go nowhere.", "w": "Mechanical ritual and dry knowledge both feel like the path. See which way you lean, without judging yourself."},
+   {"id": "v4", "h": "What have you started doing on autopilot?", "w": "The ritual is not the problem. Forgetting its purpose is. This can bring your daily practice back to life."},
+   {"id": "v5", "h": "Do your words run ahead of your life?", "w": "Knowledge that does not make us humble is ignorance in disguise. Short, sharp and very kind."},
+   {"id": "v6", "h": "Have you thought of renouncing hate?", "w": "Renunciation bears fruit when it leads to the Self. This satsang puts the “1” in front of all our zeros."},
+   {"id": "v8", "h": "The right thing, at the right time.", "w": "A true seeker sees what each moment needs. After the two extremes, here is the balance."}]},
+  {"id": "mirror", "sec": "s2", "name": "An Honest Mirror", "lead": "The section on the bigot is for looking at ourselves, not at others. Four satsangs, with compassion.", "picks": [
+   {"id": "v28", "h": "Beautiful packaging. What is inside?", "w": "On the pride that can hide inside our vows and practices. A brave one to watch, and a freeing one."},
+   {"id": "v29", "h": "Have you used a big idea to avoid a small effort?", "w": "Lofty words are easy. This satsang gently asks conduct to catch up with conviction."},
+   {"id": "v32", "h": "Four things worth more than any activity.", "w": "Calm passions, detachment, simplicity and an impartial eye. An hour that tells you what to work on next."},
+   {"id": "v33", "h": "Stop diagnosing everyone else.", "w": "Why speak of the bigot at all? So that we can find him in ourselves and let him go. A warm turning point."}]},
+  {"id": "begin", "sec": "intro", "name": "Back to the Beginning", "lead": "Five satsangs to remember why you started.", "picks": [
+   {"id": "intro1", "h": "Remember why you began.", "w": "The very first session: why study this text, and what life is for. Watch it again whenever your enthusiasm dips."},
+   {"id": "intro3", "h": "The night it was written.", "w": "Nadiad, a few worthy seekers, and one sitting. In fifteen minutes, the story of how the Shastra reached us."},
+   {"id": "intro6", "h": "Before you sing, know what you are singing.", "w": "The meaning of Patit Jan Pavani. It can change how the hymn feels the next time you sing it."},
+   {"id": "v1", "h": "Every sorrow you have had has one cause.", "w": "Not knowing who we are. The first verse holds both the problem and the salutation to the One who solved it."},
+   {"id": "v2", "h": "The path has not disappeared.", "w": "It is stated here openly, hiding nothing, for those who truly want it. The question is only what we came for."}]},
+  {"id": "map", "sec": "s4", "name": "The Map of Six Truths", "lead": "Three satsangs that show the whole landscape before you walk it.", "picks": [
+   {"id": "v42", "h": "Bring your sincerest doubt.", "w": "Why the six truths are taught as a conversation, and not a lecture. It invites your own questions in."},
+   {"id": "v43", "h": "Six truths, one verse.", "w": "All six are named here, in under half an hour. If someone asked you what the Atmasiddhi teaches, this is the answer."},
+   {"id": "v44", "h": "Are you leaving the prison, or decorating it?", "w": "Why these truths were given, and what they are meant to do for us. A good push out of comfortable religion."}]},
+  {"id": "wisdom", "sec": "s12", "name": "Wisdom for Daily Life", "lead": "The conclusion of the Shastra, in the six satsangs you can use tomorrow morning.", "picks": [
+   {"id": "v129", "h": "The disease, the doctor, the diet, the medicine.", "w": "The whole spiritual path as one prescription. If you keep only one verse from the conclusion, keep this one."},
+   {"id": "v130", "h": "What is your favourite excuse?", "w": "Time, fate, destiny: He takes them all away, with love. Watch this when you need a push."},
+   {"id": "v131", "h": "Hold the highest truth, and keep practising.", "w": "Knowing that you are pure is no reason to stop the effort. A satsang on staying balanced."},
+   {"id": "v135", "h": "Every soul you meet is like the Siddha.", "w": "Two causes of liberation: what you already are, and the One who awakens it. It may change how you see a difficult person."},
+   {"id": "v138", "h": "Seven virtues to keep awake.", "w": "Compassion, peace, equanimity, forgiveness, truth, renunciation, detachment. Choose one to carry through the day."},
+   {"id": "v142", "h": "Beyond the body, while in the body.", "w": "The last verse and the last satsang. Not an ending so much as a bow."}]}
+ ],
+ "more": {
+  "intro2": {"h": "Meet the One who wrote it.", "w": "The life, the letters and the compassion of Param Krupalu Dev, and the devotion of those who first received this text."},
+  "intro4": {"h": "Two words: Ātma, siddhi.", "w": "Why the Shastra carries this name, and what it sets out to establish."},
+  "intro5": {"h": "142 verses, twelve sections, one journey.", "w": "How the Shastra is built, and why its question-and-answer form works on us."},
+  "s2": {"h": "Look in the mirror before moving on.", "w": "A bridge into Section 2: why the attributes of a bigot are described, and how to listen to them."},
+  "s3": {"h": "When does a true seeker begin?", "w": "A bridge into Section 3: how wandering turns into real questioning."},
+  "s4": {"h": "Six truths hold up everything.", "w": "A bridge into Section 4: where the six fundamentals come from, and why they matter."},
+  "s5": {"h": "The great conversation begins.", "w": "A bridge into the first fundamental: meet the worthy disciple and the patient Guru."},
+  "s6": {"h": "I exist. But will I last?", "w": "A bridge into the second fundamental: one doubt has settled, and the next one rises."},
+  "s7": {"h": "So, who is doing all this?", "w": "A bridge into the third fundamental: from what the soul is, to what the soul does."},
+  "s8": {"h": "Only eight minutes today.", "w": "The shortest satsang in the course, opening the fourth fundamental: we receive the fruits of what we do."},
+  "s9": {"h": "Can this cycle really end?", "w": "A bridge into the fifth fundamental, and the doubts about liberation that daily life gives us."},
+  "s10": {"h": "You are convinced. Now, how?", "w": "A bridge into the sixth fundamental: the means to liberation."},
+  "s11": {"h": "What happened in the silence?", "w": "A bridge into Section 11: the Guru turns within, and the disciple follows."},
+  "s12": {"h": "A conclusion that protects you.", "w": "A bridge into the last section: the subtle mistakes that can come even after understanding."}
+ }
+}

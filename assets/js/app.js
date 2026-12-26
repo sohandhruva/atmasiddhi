@@ -73,6 +73,7 @@
   const resumeForget = (yt) => { const all = resumeAll(); if (all[yt]) { delete all[yt]; resumeWrite(all); } };
   function resumeSave(yt, t, meta) {
     const all = resumeAll(), dur = secs(meta.dur || "0");
+    if (dur && t > dur - 30) satWatched(yt);
     if (t < 15 || (dur && t > dur - 30)) delete all[yt]; // barely begun, or as good as finished
     else all[yt] = { t: Math.floor(t), dur: meta.dur, href: meta.href, kicker: meta.kicker, title: meta.title, at: Date.now() };
     Object.keys(all).sort((a, b) => all[b].at - all[a].at).slice(20).forEach((k) => delete all[k]); // keep the 20 most recent
@@ -127,7 +128,7 @@
         el.classList.toggle("paused", !active());
         $(".vd-pp", el).setAttribute("aria-label", active() ? "Pause" : "Play");
         if (info.playerState === 1) cur.started = true;
-        if (info.playerState === 0) { cur.t = null; resumeForget(cur.yt); } // watched to the end
+        if (info.playerState === 0) { cur.t = null; resumeForget(cur.yt); satWatched(cur.yt); } // watched to the end
       }
       if (cur.started && typeof info.currentTime === "number" && cur.state !== 0) {
         cur.t = info.currentTime;
@@ -383,6 +384,103 @@
         ${off ? `<button class="btn ghost sm" data-vod="0" type="button">Back to today</button>` : ""}
       </div>
       <p class="vod-count">Day ${n} of 142 · one verse a day, the whole Shastra in 142 days</p>`;
+  }
+
+  // ------------------------------------------------------------------ TODAY'S SATSANG
+  // One satsang a day. data/picks.json holds themes (each fundamental, and a few more), each with its most essential
+  // satsangs in the order they build on each other. A theme is drawn at random and finished before the next is drawn.
+  // When every theme is done, the satsangs left over are suggested, one section at a time, also at random.
+  // Kept in the study record, so the backup carries it: sat = { day, id, theme, done: { [satsang id]: date }, shown: { [id]: times } }
+  let PICKS = null;
+  const getPicks = () => PICKS || (PICKS = Promise.all([fetch("data/picks.json").then((r) => r.json()), getDaily()]).then(([P, daily]) => {
+    const core = new Set(P.themes.flatMap((t) => t.picks.map((x) => x.id)));
+    const rest = SITE.sections.map((s) => ({
+      id: `more-${s.id}`, more: true, sec: s.id, name: s.name.replace(/^.*Fundamental — /, ""), lead: "You have met its essential satsangs. These go deeper.",
+      picks: SITE.episodes.filter((e) => e.section === s.id && !core.has(e.id) && !P.skip.includes(e.id)).map((e) => {
+        const d = e.kind === "verse" && daily[e.n - 1];
+        return { id: e.id, ...(d ? { h: d.ask, w: vodMeaning(SITE.verses[e.n - 1]) } : P.more[e.id]) };
+      }),
+    })).filter((t) => t.picks.length);
+    return [...P.themes, ...rest];
+  }).catch(() => { PICKS = null; return []; }));
+  const satRec = () => {
+    const st = study();
+    if (!st.sat || typeof st.sat !== "object") st.sat = {};
+    for (const k of ["done", "shown"]) if (!st.sat[k] || typeof st.sat[k] !== "object") st.sat[k] = {};
+    return st.sat;
+  };
+  function satWatched(yt) {
+    const e = SITE.episodes.find((x) => x.yt === yt), r = satRec();
+    if (!e || r.done[e.id]) return;
+    r.done[e.id] = ymd();
+    saveStudy();
+  }
+  const satHref = (e) => (e.kind === "verse" ? `#/verse/${e.n}/study` : `#/satsang/${e.id}/study`);
+  // a satsang that was suggested but not watched comes round once more at the end of its theme, then the theme moves on
+  const satLeft = (t, r) => t.picks.filter((x) => !r.done[x.id] && (r.shown[x.id] || 0) < 2);
+  function satDraw(themes, r) {
+    let t = themes.find((x) => x.id === r.theme), left = t ? satLeft(t, r).filter((x) => x.id !== r.id) : [];
+    if (!left.length) {
+      const last = r.theme, open = () => themes.filter((x) => x.id !== last && satLeft(x, r).length);
+      let pool = open();
+      if (!pool.length) { r.shown = {}; pool = open(); }              // everything has been offered: bring back what was missed
+      if (!pool.length) { r.done = {}; pool = open(); }               // everything has been watched: begin again
+      const core = pool.filter((x) => !x.more);
+      t = shuffle(core.length ? core : pool)[0];
+      left = satLeft(t, r);
+    }
+    const least = Math.min(...left.map((x) => r.shown[x.id] || 0));
+    const x = left.find((y) => (r.shown[y.id] || 0) === least);
+    Object.assign(r, { day: ymd(), theme: t.id, id: x.id });
+    r.shown[x.id] = (r.shown[x.id] || 0) + 1;
+    saveStudy();
+  }
+  function satToday(themes) {
+    const r = satRec(), at = () => { const t = themes.find((x) => x.id === r.theme); return { t, x: t && t.picks.find((y) => y.id === r.id) }; };
+    if (r.day !== ymd() || !at().x) satDraw(themes, r);
+    return at();
+  }
+  async function satsangOfDay() {
+    const themes = await getPicks(), box = $("#sod");
+    if (!box) return;
+    if (!themes.length) { box.remove(); return; }
+    const draw = () => {
+      const { t, x } = satToday(themes), r = satRec(), e = SITE.episodes.find((y) => y.id === x.id);
+      const p = resumeAt(e.yt), done = r.done[e.id], i = t.picks.indexOf(x), n = t.picks.length;
+      const left = t.picks.filter((y) => !r.done[y.id]).length;
+      const mins = Math.max(1, Math.round((secs(e.dur) - (p ? p.t : 0)) / 60));
+      const next = left ? `${left} more in this theme. The next one is chosen for you tomorrow.` : "That completes this theme. A new one begins tomorrow.";
+      // on a phone the card is two screens down, so a short way in sits right under the title
+      $("#sodHero").innerHTML = done ? "" : `<a class="sod-quick" href="${satHref(e)}/play"><i></i><span><small>Today's satsang · ${mins} min${p ? " left" : ""}</small>${esc(x.h)}</span></a>`;
+      box.innerHTML = `
+        <p class="eyebrow">Today's satsang</p>
+        <a class="sod-card" href="${satHref(e)}/play" aria-label="${p ? "Resume" : "Watch"} ${esc(e.label)}, ${esc(e.title)}">
+          <span class="sod-img" style="background-image:url(https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg)"><i></i><small>${e.dur}</small></span>
+          <span class="sod-t">
+            <b>${esc(x.h)}</b>
+            <span class="sod-w">${esc(x.w)}</span>
+            <span class="sod-k">${esc(e.label)}${e.label.includes("Introduction") ? "" : ` · ${esc(e.title)}`}</span>
+            <span class="btn sm">${done ? "Watch again" : p ? `Resume from ${clock(p.t)}` : "Watch with my notes"}</span>
+          </span>
+        </a>
+        <div class="sod-theme">
+          <p><span class="sod-dots" role="img" aria-label="${n - left} of ${n} watched">${t.picks.map((y, j) => `<i class="${r.done[y.id] ? "on" : ""}${j === i ? " now" : ""}"></i>`).join("")}</span>
+            <b>${esc(t.name)}</b> ${esc(t.lead)}</p>
+          ${done ? `<p class="sod-done" role="status">Watched. ${next} <button class="linkish" data-sod="undo" type="button">Not watched yet</button></p>`
+            : `<p class="sod-act"><span>${mins} min${p ? " left" : ""}</span><button class="linkish" data-sod="done" type="button">I've watched it</button><button class="linkish" data-sod="swap" type="button">Suggest another</button></p>`}
+        </div>`;
+    };
+    draw();
+    box.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-sod]"); if (!b) return;
+      const r = satRec(), a = b.dataset.sod;
+      if (a === "done") r.done[r.id] = ymd();
+      else if (a === "undo") delete r.done[r.id];
+      else satDraw(themes, r);
+      saveStudy(); draw();
+    }, { signal: ctl.signal });
+    // a home-screen app can stay open overnight: when it is looked at again on a new day, bring the new satsang
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && satRec().day !== ymd()) draw(); }, { signal: ctl.signal });
   }
 
   // ---- studying one verse: four short steps, all by tapping
@@ -706,6 +804,7 @@
         <div class="wrap"><div class="hero-copy fade-in">
           <p class="eyebrow"><span class="nw">Param Krupalu Dev</span> · <span class="nw">Shrimad Rajchandraji</span></p>
           <h1 class="display"><span>Śrī</span>Ātmasiddhi<br>Śāstra</h1>
+          <div id="sodHero"></div>
           <div class="orn left"><i>◆</i></div>
           <p class="lede">The six spiritual truths of the soul — one hundred and forty-two verses that reveal the path to liberation.</p>
           <div class="homage">
@@ -717,6 +816,8 @@
           ${continueWatching()}
         </div></div>
       </section>
+
+      <section class="wrap sod" id="sod" aria-label="Today's satsang"></section>
 
       <section class="section vod-sec-wrap"><div class="read"><div class="frame vod reveal" id="vod" aria-live="polite"></div></div></section>
 
@@ -786,6 +887,7 @@
         <p class="meaning reveal">${esc(v142.short.join(" "))}</p>
         <div class="cta reveal" style="justify-content:center"><a class="btn" href="#/reflections">Reflections</a><a class="btn ghost" href="#/quizzes">The Quizzes</a></div>
       </div></section>`;
+    await satsangOfDay();
     await verseOfDay();
   }
 
@@ -959,7 +1061,7 @@
   function verseStudy(n, go) {
     const v = SITE.verses[n - 1], s = sec(v.section), prev = SITE.verses[n - 2], next = SITE.verses[n];
     return studyView({
-      yt: v.yt, dur: v.dur, note: v.notes ? `v${n}` : null, href: `#/verse/${n}/study`, resume: go === "resume",
+      yt: v.yt, dur: v.dur, note: v.notes ? `v${n}` : null, href: `#/verse/${n}/study`, resume: go === "resume", play: go === "play",
       crumbs: `<a href="#/verses/${s.id}">${secLabel(s)} · ${esc(s.name)}</a>`,
       kicker: `Verse ${n}`, title: v.title,
       verse: `<div class="gu">${v.gu.join("<br>")}</div><div class="tr">${v.tr.map(esc).join("<br>")}</div>`,
@@ -972,7 +1074,7 @@
     const e = SITE.episodes[i], s = sec(e.section);
     const hop = (x) => x && { href: x.kind === "verse" ? `#/verse/${x.n}/study` : `#/satsang/${x.id}/study`, label: x.label };
     return studyView({
-      yt: e.yt, dur: e.dur, note: e.notes ? e.id : null, href: `#/satsang/${e.id}/study`, resume: go === "resume",
+      yt: e.yt, dur: e.dur, note: e.notes ? e.id : null, href: `#/satsang/${e.id}/study`, resume: go === "resume", play: go === "play",
       crumbs: `<a href="#/satsangs">Satsangs</a> · ${secLabel(s)}`,
       kicker: e.label, title: e.title, verse: "",
       back: `#/satsang/${e.id}`, backLabel: "The satsang page",
@@ -1035,9 +1137,10 @@
     $("#stPlay").addEventListener("click", () => start(saved ? saved.t : 0));
     const over = $("#stOver");
     if (over) over.addEventListener("click", () => { resumeForget(o.yt); saved = null; over.remove(); start(0); });
-    if (o.resume) {
+    if (o.resume || o.play) {
       history.replaceState(null, "", o.href); // a refresh shouldn't jump again
-      if (saved && !mine()) start(saved.t);
+      if (mine()) { if (o.play) start(null); } // already open in the mini player: carry on from where it is
+      else if (saved || o.play) start(saved ? saved.t : 0);
     }
     let nowT = saved ? saved.t : 0; // where the video is, for stamping my notes
     myNotes(o, () => nowT, (t) => start(t));

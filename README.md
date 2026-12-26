@@ -20,6 +20,7 @@ Then open http://localhost:8765.
 |---|---|
 | `index.html`, `assets/` | The site: vanilla JS with hash routing and no build step |
 | `data/site.json` | Sections, verses, satsang list, stats |
+| `data/picks.json` | Today's satsang: themes, the essential satsangs in each, and the words that introduce them |
 | `data/quizzes.json` | Subjective quiz questions and answers |
 | `data/notes/*.html` | Satsang notes, one file per satsang |
 | `tools/` | Scripts that generate `data/` from the original PDFs |
